@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: CouponApp
+  profiles:
+    active: test
+  datasource:
+    url: jdbc:postgresql://localhost:5432/database
+    username: admin
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
