@@ -8,5 +8,5 @@ public interface CouponQueryService {
 
     CouponDetailsDto getCouponByCode(String code);
 
-    Page<CouponDto> listCoupons(int page, int size);
+//    Page<CouponDto> listCoupons(int page, int size);
 }

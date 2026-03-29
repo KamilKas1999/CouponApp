@@ -16,6 +16,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.UUID;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -42,7 +44,7 @@ public class CouponCommandServiceImpl implements CouponCommandService{
     @Transactional
     public CouponDetailsDto useCoupon(final UseCouponCommand command) {
         String code = command.couponCode();
-        String userId = command.userId();
+        UUID userId = command.userId();
         log.info("User {} is trying to use coupon {}", command.userId(), code);
 
         CouponProjection couponProjection = couponRepository.findCouponWithUsageInfo(code, userId)
@@ -62,9 +64,7 @@ public class CouponCommandServiceImpl implements CouponCommandService{
             throw new CouponNotAllowedInCountryException(code, country);
         }
 
-        CouponUsage usage = new CouponUsage();
-        usage.setCoupon(coupon);
-        usage.setUserId(userId);
+        var usage = CouponUsage.builder().coupon(coupon).userId(userId).build();
         usageRepository.save(usage);
 
 

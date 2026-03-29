@@ -5,6 +5,7 @@ import com.kasprzak.kamil.CouponApp.dto.response.CouponDto;
 import com.kasprzak.kamil.CouponApp.entity.Coupon;
 import com.kasprzak.kamil.CouponApp.exception.CouponNotFoundException;
 import com.kasprzak.kamil.CouponApp.mapper.CouponMapper;
+import com.kasprzak.kamil.CouponApp.projection.CouponWithUsageCountProjection;
 import com.kasprzak.kamil.CouponApp.repository.CouponRepository;
 import com.kasprzak.kamil.CouponApp.repository.CouponUsageRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,21 +19,17 @@ public class CouponQueryServiceImpl implements CouponQueryService{
 
     private final CouponRepository couponRepository;
 
-    private final CouponUsageRepository couponUsageRepository;
-
     @Override
-    public CouponDetailsDto getCouponByCode(String code) {
-        Coupon coupon = couponRepository.findByCodeIgnoreCase(code)
+    public CouponDetailsDto getCouponByCode(final String code) {
+       CouponWithUsageCountProjection coupon = couponRepository.findCouponWithUsageCountByCode(code)
                 .orElseThrow(() -> new CouponNotFoundException(code));
 
-        long usageCount = couponUsageRepository.countByCoupon(coupon);
-
-        return CouponMapper.INSTANCE.toCouponDetailsDto(coupon, usageCount);
+        return CouponMapper.INSTANCE.toCouponDetailsDto(coupon.getCoupon(), coupon.getUsageCount());
     }
 
-    @Override
-    public Page<CouponDto> listCoupons(int page, int size) {
-        return couponRepository.findAll(PageRequest.of(page, size))
-                .map(CouponMapper.INSTANCE::toCouponDto);
-    }
+//    @Override
+//    public Page<CouponDto> listCoupons(final int page, final int size) {
+//        return couponRepository.findAll(PageRequest.of(page, size))
+//                .map(CouponMapper.INSTANCE::toCouponDto);
+//    }
 }

@@ -1,5 +1,6 @@
 package com.kasprzak.kamil.CouponApp.utils;
 
+import com.kasprzak.kamil.CouponApp.config.ClientIpConfig;
 import com.kasprzak.kamil.CouponApp.exception.CountryDetectionException;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -14,11 +15,12 @@ import org.springframework.web.util.UriComponentsBuilder;
 public class ClientIpUtilsImpl implements ClientIpUtils {
 
     private final RestTemplate restTemplate;
+    private final ClientIpConfig clientIpConfig;
 
     @Override
     public String getCountryByIp(String ip) {
         String url = UriComponentsBuilder
-                .fromUriString("http://ip-api.com/json/{ip}")
+                .fromUriString(clientIpConfig.getIpApiUrl())
                 .buildAndExpand(ip)
                 .toUriString();
 
@@ -30,7 +32,7 @@ public class ClientIpUtilsImpl implements ClientIpUtils {
     }
 
     @Getter
-    private static class IpApiResponse {
+    public static class IpApiResponse {
         private String status;
         private String country;
         private String countryCode;

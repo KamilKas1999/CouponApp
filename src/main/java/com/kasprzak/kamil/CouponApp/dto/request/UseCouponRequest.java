@@ -11,6 +11,6 @@ public record UseCouponRequest(
         @NotNull(message = "Coupon code must not be blank")
         String couponCode,
 
-        @NotBlank(message = "User ID must not be blank")
-        String userId
+        @NotNull(message = "User ID must not be null")
+        UUID userId
 ) {}

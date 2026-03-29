@@ -1,14 +1,12 @@
-package com.kasprzak.kamil.CouponApp;
+package com.kasprzak.kamil.CouponApp.exception;
 
 import com.kasprzak.kamil.CouponApp.dto.response.ErrorResponse;
-import com.kasprzak.kamil.CouponApp.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.Instant;
-import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -69,7 +67,7 @@ public class GlobalExceptionHandler {
                 Instant.now()
         );
 
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
 
     @ExceptionHandler(CountryDetectionException.class)

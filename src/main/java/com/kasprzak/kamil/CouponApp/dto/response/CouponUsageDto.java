@@ -8,6 +8,6 @@ import java.util.UUID;
 @Builder
 public record CouponUsageDto(
         UUID id,
-        String userId,
+        UUID userId,
         LocalDateTime usedAt
 ) {}

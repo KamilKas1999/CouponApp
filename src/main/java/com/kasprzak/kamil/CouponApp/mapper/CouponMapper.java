@@ -17,10 +17,12 @@ public interface CouponMapper {
 
     CouponDto toCouponDto(Coupon coupon);
 
-//    @Mapping(target = "id", ignore = true)
-//    @Mapping(target = "createdAt", ignore = true)
-//    @Mapping(target = "updatedAt", ignore = true)
-//    @Mapping(target = "version", ignore = true)
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "version", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    @Mapping(target = "usages", ignore = true)
     Coupon toCoupon(CreateCouponCommand command);
 
     @Mapping(target = "currentUsage", source = "usageCount")

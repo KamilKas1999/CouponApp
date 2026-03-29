@@ -12,12 +12,13 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "coupons")
-@EntityListeners(AuditingEntityListener.class)
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "coupons")
+@Builder
+@EntityListeners(AuditingEntityListener.class)
 public class Coupon {
 
     @Id

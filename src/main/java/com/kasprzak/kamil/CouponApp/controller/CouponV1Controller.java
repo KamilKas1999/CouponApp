@@ -5,30 +5,30 @@ import com.kasprzak.kamil.CouponApp.cqrs.command.UseCouponCommand;
 import com.kasprzak.kamil.CouponApp.dto.request.CreateCouponRequest;
 import com.kasprzak.kamil.CouponApp.dto.request.UseCouponRequest;
 import com.kasprzak.kamil.CouponApp.dto.response.CouponDetailsDto;
-import com.kasprzak.kamil.CouponApp.dto.response.CouponDto;
 import com.kasprzak.kamil.CouponApp.service.CouponCommandServiceImpl;
 import com.kasprzak.kamil.CouponApp.service.CouponQueryServiceImpl;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/coupons")
-public class CouponController {
+public class CouponV1Controller implements CouponV1ControllerApi {
 
     private final CouponQueryServiceImpl queryService;
     private final CouponCommandServiceImpl commandService;
 
-    @PostMapping
-    public CouponDetailsDto createCoupon(@RequestBody @Valid CreateCouponRequest request) {
+    @Override
+    public ResponseEntity<CouponDetailsDto> createCoupon(@RequestBody @Valid CreateCouponRequest request) {
         var command = CreateCouponCommand.builder().code(request.code()).maxUses(request.maxUses()).countryCode(request.country()).build();
-        return commandService.createCoupon(command);
+        var commandResult = commandService.createCoupon(command);
+        return ResponseEntity.status(HttpStatus.CREATED).body(commandResult);
     }
 
-    @PostMapping("/use")
+    @Override
     public CouponDetailsDto useCoupon(@RequestBody @Valid UseCouponRequest request,
                                       HttpServletRequest servletRequest) {
         String clientIp = servletRequest.getRemoteAddr();
@@ -36,14 +36,14 @@ public class CouponController {
         return commandService.useCoupon(command);
     }
 
-    @GetMapping("/{code}")
+    @Override
     public CouponDetailsDto getCoupon(@PathVariable String code) {
         return queryService.getCouponByCode(code);
     }
 
-    @GetMapping
-    public Page<CouponDto> listCoupons(@RequestParam(defaultValue = "0") int page,
-                                       @RequestParam(defaultValue = "10") int size) {
-        return queryService.listCoupons(page, size);
-    }
+//    @GetMapping
+//    public Page<CouponDto> listCoupons(@RequestParam(defaultValue = "0") int page,
+//                                       @RequestParam(defaultValue = "10") int size) {
+//        return queryService.listCoupons(page, size);
+//    }
 }

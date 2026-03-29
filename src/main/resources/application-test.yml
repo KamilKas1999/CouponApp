@@ -1,0 +1,3 @@
+client:
+  ip:
+    ip-api-url: http://localhost

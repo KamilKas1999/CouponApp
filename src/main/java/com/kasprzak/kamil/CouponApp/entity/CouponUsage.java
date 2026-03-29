@@ -27,7 +27,7 @@ public class CouponUsage {
     private Coupon coupon;
 
     @Column(nullable = false)
-    private String userId;
+    private UUID userId;
 
     @CreatedDate
     @Column(nullable = false, updatable = false)

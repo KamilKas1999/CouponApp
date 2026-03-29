@@ -1,19 +1,31 @@
 spring:
+
   application:
     name: CouponApp
+
   profiles:
     active: test
+
   datasource:
     url: jdbc:postgresql://localhost:5432/database
     username: admin
     password: admin
     driver-class-name: org.postgresql.Driver
+
   jpa:
     hibernate:
-      ddl-auto: create
+      ddl-auto: none
     show-sql: true
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
     open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+client:
+  ip:
+    ip-api-url: "http://ip-api.com/json/{ip}"
