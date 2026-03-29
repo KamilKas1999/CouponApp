@@ -1,4 +1,4 @@
-package com.kasprzak.kamil.CouponApp.unit.utils.mapper;
+package com.kasprzak.kamil.CouponApp.unit.mapper;
 
 import com.kasprzak.kamil.CouponApp.cqrs.command.CreateCouponCommand;
 import com.kasprzak.kamil.CouponApp.dto.response.CouponDetailsDto;

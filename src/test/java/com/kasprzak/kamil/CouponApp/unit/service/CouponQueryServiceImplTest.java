@@ -1,4 +1,4 @@
-package com.kasprzak.kamil.CouponApp.unit.utils.service;
+package com.kasprzak.kamil.CouponApp.unit.service;
 
 import com.kasprzak.kamil.CouponApp.dto.response.CouponDetailsDto;
 import com.kasprzak.kamil.CouponApp.dto.response.CouponDto;

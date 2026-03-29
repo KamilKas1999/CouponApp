@@ -8,7 +8,7 @@ import java.util.UUID;
 
 @Builder
 public record UseCouponCommand(
-        @NotBlank String couponCode,
-        @NotBlank UUID userId,
-        @NotBlank String clientIp
+        String couponCode,
+        UUID userId,
+        String clientIp
 ) {}

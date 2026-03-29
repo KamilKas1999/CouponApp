@@ -1,4 +1,4 @@
-package com.kasprzak.kamil.CouponApp.unit.utils.service;
+package com.kasprzak.kamil.CouponApp.unit.service;
 
 import com.kasprzak.kamil.CouponApp.cqrs.command.CreateCouponCommand;
 import com.kasprzak.kamil.CouponApp.cqrs.command.UseCouponCommand;

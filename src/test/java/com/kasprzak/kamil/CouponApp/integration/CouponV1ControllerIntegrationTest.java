@@ -171,7 +171,7 @@ public class CouponV1ControllerIntegrationTest {
     @Test
     void shouldReturnConflict_whenAlreadyUsedByUser() throws Exception {
         var coupon = Coupon.builder()
-                .code("TEST123")
+                .code("TEST")
                 .maxUses(5)
                 .countryCode("PL")
                 .build();
@@ -183,7 +183,7 @@ public class CouponV1ControllerIntegrationTest {
                 .build());
 
         String requestBody = """
-            {"userId": "73d247d9-cb3e-4261-ab62-a94936ee3e65", "couponCode": "TEST123"}
+            {"userId": "73d247d9-cb3e-4261-ab62-a94936ee3e65", "couponCode": "TEST"}
         """;
 
         mockMvc.perform(post("/api/v1/coupons/use")
