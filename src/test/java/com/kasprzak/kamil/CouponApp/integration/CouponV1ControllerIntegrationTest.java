@@ -62,7 +62,7 @@ public class CouponV1ControllerIntegrationTest {
         //given
         String requestJson = """
             {
-                "code": "NEWCOUPON",
+                "couponCode": "NEWCOUPON",
                 "maxUses": 5,
                 "country": "PL"
             }
@@ -72,8 +72,7 @@ public class CouponV1ControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/coupons")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestJson))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.code").value("NEWCOUPON"));
+                .andExpect(status().isCreated());
 
         // then
         assertTrue(couponRepository.existsByCodeIgnoreCase("NEWCOUPON"));
@@ -91,7 +90,7 @@ public class CouponV1ControllerIntegrationTest {
 
         String requestJson = """
                     {
-                        "code": "DUPLICATE",
+                        "couponCode": "DUPLICATE",
                         "maxUses": 10,
                         "country": "PL"
                     }
@@ -150,10 +149,7 @@ public class CouponV1ControllerIntegrationTest {
         mockMvc.perform(post("/api/v1/coupons/use")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(requestBody))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.code").value("TEST"))
-                .andExpect(jsonPath("$.maxUses").value(5))
-                .andExpect(jsonPath("$.countryCode").value("PL"));
+                .andExpect(status().isNoContent());
     }
 
     @Test

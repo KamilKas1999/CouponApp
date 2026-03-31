@@ -4,6 +4,7 @@ import com.kasprzak.kamil.CouponApp.config.ClientIpConfig;
 import com.kasprzak.kamil.CouponApp.exception.CountryDetectionException;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -18,6 +19,7 @@ public class ClientIpUtilsImpl implements ClientIpUtils {
     private final ClientIpConfig clientIpConfig;
 
     @Override
+    @Cacheable(value = "ipCountryCache", key = "#ip")
     public String getCountryByIp(String ip) {
         String url = UriComponentsBuilder
                 .fromUriString(clientIpConfig.getIpApiUrl())

@@ -1,23 +1,17 @@
 package com.kasprzak.kamil.CouponApp.unit.service;
 
 import com.kasprzak.kamil.CouponApp.dto.response.CouponDetailsDto;
-import com.kasprzak.kamil.CouponApp.dto.response.CouponDto;
 import com.kasprzak.kamil.CouponApp.entity.Coupon;
 import com.kasprzak.kamil.CouponApp.exception.CouponNotFoundException;
 import com.kasprzak.kamil.CouponApp.projection.CouponWithUsageCountProjection;
 import com.kasprzak.kamil.CouponApp.repository.CouponRepository;
-import com.kasprzak.kamil.CouponApp.repository.CouponUsageRepository;
 import com.kasprzak.kamil.CouponApp.service.CouponQueryServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
 
-import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -3,6 +3,7 @@ package com.kasprzak.kamil.CouponApp.service;
 import com.kasprzak.kamil.CouponApp.cqrs.command.CreateCouponCommand;
 import com.kasprzak.kamil.CouponApp.cqrs.command.UseCouponCommand;
 import com.kasprzak.kamil.CouponApp.dto.response.CouponDetailsDto;
+import com.kasprzak.kamil.CouponApp.dto.response.CouponIdDto;
 import com.kasprzak.kamil.CouponApp.entity.Coupon;
 import com.kasprzak.kamil.CouponApp.entity.CouponUsage;
 import com.kasprzak.kamil.CouponApp.exception.*;
@@ -29,20 +30,20 @@ public class CouponCommandServiceImpl implements CouponCommandService{
 
     @Override
     @Transactional
-    public CouponDetailsDto createCoupon(final CreateCouponCommand command) {
-        String code = command.code();
+    public CouponIdDto createCoupon(final CreateCouponCommand command) {
+        String code = command.couponCode();
         log.info("Creating coupon with code {}", code);
         if (couponRepository.existsByCodeIgnoreCase(code)) {
             throw new CouponAlreadyExistsException(code);
         }
         Coupon coupon = CouponMapper.INSTANCE.toCoupon(command);
-        couponRepository.save(coupon);
-        return CouponMapper.INSTANCE.toCouponDetailsDto(coupon, 0L);
+        coupon = couponRepository.save(coupon);
+        return new CouponIdDto(coupon.getId());
     }
 
     @Override
     @Transactional
-    public CouponDetailsDto useCoupon(final UseCouponCommand command) {
+    public void useCoupon(final UseCouponCommand command) {
         String code = command.couponCode();
         UUID userId = command.userId();
         log.info("User {} is trying to use coupon {}", command.userId(), code);
@@ -66,8 +67,5 @@ public class CouponCommandServiceImpl implements CouponCommandService{
 
         var usage = CouponUsage.builder().coupon(coupon).userId(userId).build();
         usageRepository.save(usage);
-
-
-        return CouponMapper.INSTANCE.toCouponDetailsDto(coupon, couponProjection.getUsageCount() + 1);
     }
 }

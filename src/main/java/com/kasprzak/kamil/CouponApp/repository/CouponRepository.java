@@ -18,7 +18,7 @@ public interface CouponRepository extends JpaRepository<Coupon, UUID> {
 
     @Query("""
         SELECT c AS coupon,
-               COUNT(c) AS usageCount
+               COUNT(u) AS usageCount
         FROM Coupon c
         LEFT JOIN c.usages u
         WHERE LOWER(c.code) = LOWER(:code)
@@ -28,7 +28,7 @@ public interface CouponRepository extends JpaRepository<Coupon, UUID> {
 
     @Query("""
         SELECT c AS coupon,
-               COUNT(c) AS usageCount,
+               COUNT(u) AS usageCount,
                SUM(CASE WHEN u.userId = :userId THEN 1 ELSE 0 END) > 0 AS alreadyUsed
         FROM Coupon c
         LEFT JOIN c.usages u

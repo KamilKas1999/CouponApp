@@ -9,7 +9,7 @@ import lombok.Builder;
 public record CreateCouponRequest(
         @NotBlank(message = "Coupon code must not be blank")
         @Size(max = 50, message = "Coupon code must be at most 50 characters")
-        String code,
+        String couponCode,
 
         @Positive(message = "Maximum uses must be positive")
         int maxUses,

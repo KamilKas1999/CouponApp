@@ -3,6 +3,7 @@ package com.kasprzak.kamil.CouponApp.unit.service;
 import com.kasprzak.kamil.CouponApp.cqrs.command.CreateCouponCommand;
 import com.kasprzak.kamil.CouponApp.cqrs.command.UseCouponCommand;
 import com.kasprzak.kamil.CouponApp.dto.response.CouponDetailsDto;
+import com.kasprzak.kamil.CouponApp.dto.response.CouponIdDto;
 import com.kasprzak.kamil.CouponApp.entity.Coupon;
 import com.kasprzak.kamil.CouponApp.entity.CouponUsage;
 import com.kasprzak.kamil.CouponApp.exception.CouponAlreadyExistsException;
@@ -45,39 +46,39 @@ class CouponCommandServiceImplTest {
     @Test
     void shouldCreateCoupon() {
         // given
-        CreateCouponCommand command = new CreateCouponCommand("ABC123", 5, "PL");
-        when(couponRepository.existsByCodeIgnoreCase("ABC123")).thenReturn(false);
+        CreateCouponCommand command = new CreateCouponCommand("123", 5, "PL");
+        when(couponRepository.existsByCodeIgnoreCase("123")).thenReturn(false);
+        when(couponRepository.save(any())).thenReturn(Coupon.builder().id(UUID.randomUUID()).build());
 
         // when
-        CouponDetailsDto result = couponCommandService.createCoupon(command);
+        CouponIdDto result = couponCommandService.createCoupon(command);
 
         // then
         assertNotNull(result);
-        assertEquals("ABC123", result.code());
-        assertEquals(0, result.currentUsage());
+        assertNotNull(result.id());
 
-        verify(couponRepository).existsByCodeIgnoreCase("ABC123");
+        verify(couponRepository).existsByCodeIgnoreCase("123");
         verify(couponRepository).save(any());
     }
 
     @Test
-    void createCoupon_shouldThrowException_whenCodeExists() {
+    void shouldThrowCouponAlreadyExistsException_whenCodeExists() {
         // given
-        CreateCouponCommand command = new CreateCouponCommand("ABC123", 5, "PL");
-        when(couponRepository.existsByCodeIgnoreCase("ABC123")).thenReturn(true);
+        CreateCouponCommand command = new CreateCouponCommand("123", 5, "PL");
+        when(couponRepository.existsByCodeIgnoreCase("123")).thenReturn(true);
 
         // when + then
         assertThrows(CouponAlreadyExistsException.class,
                 () -> couponCommandService.createCoupon(command));
 
-        verify(couponRepository).existsByCodeIgnoreCase("ABC123");
+        verify(couponRepository).existsByCodeIgnoreCase("123");
         verify(couponRepository, never()).save(any());
     }
 
     @Test
-    void useCoupon_shouldSaveUsageAndReturnUpdatedDto_whenAllValid() {
+    void shouldUseCoupon() {
         // given
-        String code = "ABC123";
+        String code = "123";
         UUID userId = UUID.randomUUID();
         String clientIp = "1.2.3.4";
 
@@ -98,13 +99,9 @@ class CouponCommandServiceImplTest {
         UseCouponCommand command = new UseCouponCommand(code, userId, clientIp);
 
         // when
-        CouponDetailsDto result = couponCommandService.useCoupon(command);
+        couponCommandService.useCoupon(command);
 
         // then
-        assertNotNull(result);
-        assertEquals(code, result.code());
-        assertEquals(3, result.currentUsage());
-
         verify(couponRepository).findCouponWithUsageInfo(code, userId);
         verify(clientIpUtils).getCountryByIp(clientIp);
         verify(usageRepository).save(any(CouponUsage.class));
@@ -112,6 +109,7 @@ class CouponCommandServiceImplTest {
 
     @Test
     void shouldThrowAlreadyUsedException_ifUserAlreadyUsed() {
+        // given
         String code = "ABC123";
         UUID userId = UUID.randomUUID();
 
@@ -122,6 +120,7 @@ class CouponCommandServiceImplTest {
 
         UseCouponCommand command = new UseCouponCommand(code, userId, "1.2.3.4");
 
+        // when + then
         assertThrows(CouponAlreadyUsedByUserException.class,
                 () -> couponCommandService.useCoupon(command));
         verify(usageRepository, never()).save(any());
@@ -129,6 +128,8 @@ class CouponCommandServiceImplTest {
 
     @Test
     void shouldThrowMaxUsageException_ifMaxUsesReached() {
+
+        // given
         String code = "ABC123";
         UUID userId = UUID.randomUUID();
 
@@ -145,6 +146,7 @@ class CouponCommandServiceImplTest {
 
         UseCouponCommand command = new UseCouponCommand(code, userId, "1.2.3.4");
 
+        // when + then
         assertThrows(CouponMaxUsageReachedException.class,
                 () -> couponCommandService.useCoupon(command));
         verify(usageRepository, never()).save(any());
@@ -152,6 +154,8 @@ class CouponCommandServiceImplTest {
 
     @Test
     void shouldThrowCountryException_ifCountryMismatch() {
+
+        // given
         String code = "ABC123";
         UUID userId = UUID.randomUUID();
 
@@ -170,6 +174,7 @@ class CouponCommandServiceImplTest {
 
         UseCouponCommand command = new UseCouponCommand(code, userId, "1.2.3.4");
 
+        // when + then
         assertThrows(CouponNotAllowedInCountryException.class,
                 () -> couponCommandService.useCoupon(command));
         verify(usageRepository, never()).save(any());

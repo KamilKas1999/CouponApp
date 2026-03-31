@@ -3,7 +3,7 @@ import lombok.Builder;
 
 @Builder
 public record CreateCouponCommand(
-        String code,
+        String couponCode,
         Integer maxUses,
         String countryCode
 ) {}
